@@ -1,3 +1,24 @@
+def cryptic_sorter(strings: list[str]) -> list[str]:
+    k = lambda s: (len(s), s.lower())
+    for _ in strings:
+        i = 0
+        while i < len(strings) - 1:
+            if k(strings[i]) > k(strings[i + 1]):
+                strings[i], strings[i + 1] = strings[i + 1], strings[i]
+            i += 1
+    return strings
+
+
+if __name__ == "__main__":
+    print(cryptic_sorter(["apple","cat","banana","dog","elephant"]))  # Expected: ["cat","dog","apple","banana","elephant"]
+    print(cryptic_sorter(["aaa","bbb","AAA","BBB"]))  # Expected: ["aaa", "AAA", "bbb", "BBB"]
+    print(cryptic_sorter(["hello","world","hi","test"]))  # Expected: ["hi","test","hello","world"]
+    print(cryptic_sorter([]))  # Expected: []
+    print(cryptic_sorter([""]))  # Expected: [""]
+
+
+
+"""
 def vowel_count(s: str) -> int:
     vowels = "aeiouAEIOU"
     count = 0
@@ -36,3 +57,4 @@ def cryptic_sorter(strings: list[str]) -> list[str]:
 
 if __name__ == "__main__":
     print(cryptic_sorter(["apple","cat","banana","dog","elephant"]))
+"""
